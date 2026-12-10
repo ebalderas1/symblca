@@ -23,6 +23,7 @@ Respond as a professor teaching an undergraduate student.
   - `TASKS.md`: check off a task when I say it's done, fix its `Files`/`Do` lines to match what was actually done, and keep the `Status:` line current.
   - `PLAN.md`: keep `Status:`, `Affected Code` and the **Handoff** section (current state, next step, open questions, learned) current as work progresses or decisions change.
   - Tell me in one line what you changed. This covers editing these two files only, not staging or committing them.
+- **Exception: you also maintain the Handoff section at the bottom of this file.** Keep it current yourself without being asked (at the start of a session if it's stale, and as work progresses). Edit only that section, never stage or commit it, and tell me in one line what you changed.
 - Instead, give me the exact steps and code to run myself:
   - say *where* to run each command (WSL terminal, and which directory),
   - put commands and code in copy-pasteable code blocks,
@@ -33,25 +34,31 @@ Respond as a professor teaching an undergraduate student.
 ## Environment
 
 - The repo lives at `~/symblca` inside WSL (Ubuntu). Run git and npm from a **WSL terminal**; Windows Git refuses the `\\wsl.localhost\...` path ("dubious ownership").
+- No git pager: in every git command you give me, use `git --no-pager …` (e.g. `git --no-pager diff`), and cap long output (`git --no-pager log --oneline -10`). Git is also set globally to `core.pager cat` (since 2026-12-09), but keep the flag in instructions so they work on any machine.
 - Local site: http://localhost/symblca/ (Apache + PHP 8.5 + MariaDB, all inside WSL). The local database has very little data, so many pages show empty results.
 - Build JS and CSS: `cd ~/symblca/js/react && npm run build`. Compiled CSS goes to `css/compiled/` (gitignored). Press Ctrl+F5 in the browser to bypass the cache after a rebuild.
 - Multi-session work: plans go in `docs/agent-docs/plans/<YYMMDD>-<slug>/`, copied from `docs/agent-docs/plans/_template/`.
 
 ## Handoff
 
-Update this section at the end of each session (when I say we're wrapping up), so the next session can pick up cold.
+Keep this section current (Claude maintains it; see the exception above), so the next session can pick up cold.
 
-- **Last updated:** 2026-11-26
-- **Checked-out branch:** `feature/header-logo`
+- **Last updated:** 2026-12-09
+- **Checked-out branch:** `dev` (after the wrap-up steps on 2026-12-09). The local `feature/header-logo` branch is merged and can be deleted with `git branch -d`.
 - **Current state:**
-  - Merged into `dev`: color palette (PR #1, plan `261122-color-palette`), CLAUDE.md handoff (PR #2), gray-tinted lichen spore header photo (plan `261126-palette-images`).
-  - Open, not merged: PR `feature/header-logo` → `dev` (probably #4). It replaces the OregonFlora header logo with a placeholder Lichen Conservation Alliance logo: `images/header/logo-tall.png` (174x244) and `logo-wide.png` (174x100, the tall logo scaled to fit and centered on transparency, made with PHP GD from `C:\Users\balde\Pictures\Logo_temp.png`). Alt text updated in `js/react/src/header/main.jsx`. No plan folder (small change). Reviewed on GitHub; looks good.
+  - Merged into `dev`: color palette (PR #1, plan `261122-color-palette`), CLAUDE.md handoff (PR #2), gray-tinted lichen spore header photo (plan `261126-palette-images`), placeholder Lichen Conservation Alliance header logo (`feature/header-logo`): `images/header/logo-tall.png` (174x244) and `logo-wide.png` (174x100, made with PHP GD from `C:\Users\balde\Pictures\Logo_temp.png`).
+  - Merged into `dev`: PR #5, mobile home-page overflow fix in `js/react/src/less/theme.less` (commit `9135bcd`; no plan folder). (PR #37 was opened by mistake on the upstream `symbosu` repo, because GitHub defaults a fork's PR base to its parent; it is now closed. When opening a PR, set base repository to `ebalderas1/symblca`.)
+  - Open, not merged: PR from `feature/nav-tab-names` → `dev` in `ebalderas1/symblca` (opened 2026-12-09; get the number from GitHub). No plan folder, small change. All edits are in `js/react/src/header/main.jsx`. Nav tabs now read Initiatives · Rare Lichens · Resources · About · Contribute.
+    - **Rare Lichens:** only the visible `title` of key `tools` changed from 'Explore'. Keys are kept because `profile` is looked up by key.
+    - **Publications hidden:** the entry has `hidden: true`, and the render loop filters it out (`Object.keys(this.state.dropdowns).filter(...)`, the same loop for desktop and mobile). Delete that line to bring the tab back. The pages stay reachable by URL.
+    - **Initiatives:** a placeholder tab (`children: []`), first in `DROPDOWNS`, because object key order sets tab order. `HeaderDropdown` renders `.dropdown-menu` only when `React.Children.count(props.children) > 0`, so an empty tab opens nothing. The caret still shows, because the mobile LESS styles hang off `.dropdown-toggle`.
+    - The links under Rare Lichens are unchanged (Mapping, Identify Plants, …); they may need rethinking later. It fixes mobile home-page horizontal overflow in `js/react/src/less/theme.less` (home section). The carousel's next arrow at `right: -30px` (inside the `max-width: 580px` media query) stuck 10px past a 375px screen; the arrow offsets are now `-20px`, matching the `.container` padding. The home `.slick-prev`/`.slick-next` also get `z-index: 1`: the left arrow comes before `.slick-list` in the DOM, so it painted behind the link cards. `.search-explain` changed from `width: 400px` to `max-width: 400px`. Verified in DevTools at 375px: page width = viewport, no elements past the edge.
 - **Uncommitted:** `includes/donationButton.php` and `includes/minimalheader.php` are untracked; they're mine and stay out of all commits.
 - **Next up (ideas, not started):**
-  - Merge the header-logo PR (merge commit), then `git switch dev`, `git pull`, `npm run build`.
+  - Merge the nav-tab-names PR (merge commit), then `git switch dev`, `git pull`, `npm run build`, `git branch -d feature/nav-tab-names`.
+  - Add links to the Initiatives tab once its pages exist.
   - Replace the placeholder logo with the final one, ideally with a real wide/small version for the 87x50 slot.
   - After the final logo is in, `git rm` the unused `images/header/oregonflora-logo*.png`.
-  - Fix mobile home-page text overflowing the right edge (pre-existing).
   - Rename hue-named styles that now render gray: `.text-drk-grn()`, `.bg-light-grn()`, `.text-light-green`.
   - Replace remaining green image assets (magnifier icons, garden view-toggle icons); deferred by choice.
   - Remove the unused `images/home.jpg`.
