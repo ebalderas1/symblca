@@ -18,8 +18,12 @@ const DROPDOWNS = [
 ];
 */
 const DROPDOWNS = {
+  initiatives: {
+    title: 'Initiatives',
+    children: [], // placeholder: no links yet
+  },
   tools: {
-    title: 'Explore',
+    title: 'Rare Lichens',
     children: [
       { title: 'Mapping', href: '/collections/map/index.php' },
       { title: 'Identify Plants', href: '/checklists/dynamicmap.php?interface=key' },
@@ -40,6 +44,7 @@ const DROPDOWNS = {
   },
   publications: {
     title: 'Publications',
+    hidden: true, // hidden for the initial website build; delete this line to show the tab again
     children: [
       { title: 'Flora of Oregon', href: '/pages/flora-of-oregon.php' },
       { title: 'Taxonomic Checklist', href: '/pages/taxonomic-checklist.php' },
@@ -103,6 +108,7 @@ function HeaderDropdownItem(props) {
 
 function HeaderDropdown(props) {
   const [show, setShow] = useState(false);
+  const hasItems = React.Children.count(props.children) > 0;
   let id = props.title.replace(/[^a-zA-Z_]/g, '').toLowerCase();
   id = `header-dropdown-${id}`;
   return (
@@ -126,9 +132,11 @@ function HeaderDropdown(props) {
       >
         {props.title}
       </a>
-      <div className={`dropdown-menu${show ? ' show' : ''}`} aria-labelledby={id}>
-        {props.children}
-      </div>
+      {hasItems && (
+        <div className={`dropdown-menu${show ? ' show' : ''}`} aria-labelledby={id}>
+          {props.children}
+        </div>
+      )}
     </li>
   );
 }
@@ -326,7 +334,9 @@ class HeaderApp extends React.Component {
                 className={`navbar-nav${this.state.isMobile ? ' mobile-collapsed' : ''}${this.state.showMobileMenu ? ' mobile-show' : ''}`}
               >
                 <div className="mobile-inner-container">
-                  {Object.keys(this.state.dropdowns).map((key) => {
+                  {Object.keys(this.state.dropdowns)
+                  .filter((key) => !this.state.dropdowns[key].hidden)
+                  .map((key) => {
                     let currentParent = this.state.dropdowns[key].currentAncestor
                       ? ' current-page current-ancestor'
                       : '';
