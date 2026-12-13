@@ -23,24 +23,27 @@ const DROPDOWNS = {
     href: '/pages/initiatives.php', // direct link: no dropdown menu
     children: [], // keep: componentDidMount loops over every entry's children
   },
-  tools: {
+    tools: {
     title: 'Rare Lichens',
+    href: '/rare/index.php', // direct link: no dropdown menu. (/pages/rare-plant-guide.php redirects here while $RPG_FLAG = 1)
+    children: [], // keep: componentDidMount loops over every entry's children
+  },
+  futureTools: {
+    title: 'Future Tools',
+    hidden: true, // parked for a future version of the site; delete this line to show the tab
     children: [
       { title: 'Mapping', href: '/collections/map/index.php' },
-      { title: 'Identify Plants', href: '/checklists/dynamicmap.php?interface=key' },
       { title: 'Inventories', href: '/projects/index.php' },
-      { title: 'OSU Herbarium', href: '/collections/search/index.php' },
-      { title: 'Grow Natives', href: '/garden/index.php' },
-      { title: 'Rare Plants', href: '/pages/rare-plant-guide.php' },
       { title: 'Taxonomic Tree', href: '/taxa/taxonomy/taxonomydisplay.php' },
     ],
   },
   resources: {
     title: 'Resources',
     children: [
-      { title: 'Tutorials and Tips', href: '/pages/tutorials.php' },
-      { title: 'News and Events', href: '/pages/news-events.php' },
-      { title: 'Links', href: '/pages/links.php' },
+      { title: 'What is a Lichen?', href: '/pages/what-is-a-lichen.php' },
+      { title: 'Find a Lichenologist', href: '/pages/find-a-lichenologist.php' },
+      { title: 'Managing and Conserving Lichens', href: '/pages/managing-lichens.php' },
+      { title: 'External Resources', href: '/pages/links.php' },
     ],
   },
   publications: {
@@ -56,15 +59,20 @@ const DROPDOWNS = {
   about: {
     title: 'About',
     children: [
-      { title: 'Mission and History', href: '/pages/mission.php' },
-      { title: 'Contact Info', href: '/pages/contact.php' },
-      { title: 'Partners', href: '/pages/project-participants.php' },
+      { title: 'Mission and Vision', href: '/pages/mission.php' },
+      { title: 'Who We Are', href: '/pages/project-participants.php' },
+      { title: 'Contact Us', href: '/pages/contact.php' },
     ],
   },
   contribute: {
     title: 'Contribute',
+    href: '/pages/donate.php', // direct link: no dropdown menu
+    children: [], // keep: componentDidMount loops over every entry's children
+  },
+  contributeMore: {
+    title: 'More Ways to Contribute',
+    hidden: true, // parked for now; delete this line (and the href above) to restore a Contribute dropdown
     children: [
-      { title: 'Donate', href: '/pages/donate.php' },
       { title: 'Volunteer', href: '/pages/volunteer.php' },
       { title: 'OregonFlora Store', href: '/pages/store.php' },
     ],
