@@ -13,7 +13,7 @@ function obfuscate($email) {
 ?>
 <html>
 <head>
-    <title><?php echo $defaultTitle ?> Partners</title>
+    <title><?php echo $defaultTitle ?> Who We Are</title>
     <meta charset="UTF-8">
 		<link rel="stylesheet" type="text/css" href="<?php echo $CLIENT_ROOT?>/css/base.css?<?php echo filemtime($SERVER_ROOT . '/css/base.css'); ?>">    
 		<link rel="stylesheet" type="text/css" href="<?php echo $CLIENT_ROOT?>/css/main.css?<?php echo filemtime($SERVER_ROOT . '/css/main.css'); ?>">  
@@ -63,7 +63,7 @@ function obfuscate($email) {
 <div class="info-page">
     <section id="titlebackground" class="title-about">
         <div class="inner-content">
-            <h1>Partners</h1>
+            <h1>Who We Are</h1>
         </div>
     </section>
     <section>

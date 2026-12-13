@@ -5,7 +5,7 @@ header( "Content-Type: text/html; charset=" . $charset );
 ?>
 <html>
 <head>
-    <title><?php echo $defaultTitle ?> Links</title>
+    <title><?php echo $defaultTitle ?> External Resources</title>
     <meta charset="UTF-8">
 		<link rel="stylesheet" type="text/css" href="<?php echo $CLIENT_ROOT?>/css/base.css?<?php echo filemtime($SERVER_ROOT . '/css/base.css'); ?>">    
 		<link rel="stylesheet" type="text/css" href="<?php echo $CLIENT_ROOT?>/css/main.css?<?php echo filemtime($SERVER_ROOT . '/css/main.css'); ?>">  
@@ -21,7 +21,7 @@ header( "Content-Type: text/html; charset=" . $charset );
 <div class="info-page">
     <section id="titlebackground" class="title-blueberry">
         <div class="inner-content">
-            <h1>Recommended online resources</h1>
+            <h1>External Resources</h1>
         </div>
     </section>
     <section>
